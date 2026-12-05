@@ -1,51 +1,32 @@
-#include <iostream>
-
+#define SDL_MAIN_USE_CALLBACKS 1
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
-int main(int argc, char *argv[])
+#include <iostream>
+
+static SDL_Window *window;
+
+SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[])
 {
+    window = SDL_CreateWindow("Simple Video Player", 320, 240, 0);
+    return SDL_AppResult::SDL_APP_CONTINUE;
+}
 
-    SDL_Window *window; // Declare a pointer
-    bool done = false;
-
-    SDL_Init(SDL_INIT_VIDEO); // Initialize SDL3
-
-    // Create an application window with the following settings:
-    window = SDL_CreateWindow(
-        "An SDL3 window", // window title
-        640,              // width, in pixels
-        480,              // height, in pixels
-        SDL_WINDOW_OPENGL // flags - see below
-    );
-
-    // Check that the window was successfully created
-    if (window == NULL)
+SDL_AppResult SDL_AppEvent(void *, SDL_Event *event)
+{
+    if (event->type == SDL_EVENT_QUIT)
     {
-        // In the case that the window could not be made...
-        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create window: %s\n", SDL_GetError());
-        return 1;
+        return SDL_AppResult::SDL_APP_SUCCESS;
     }
+    return SDL_AppResult::SDL_APP_CONTINUE;
+}
 
-    while (!done)
-    {
-        SDL_Event event;
+SDL_AppResult SDL_AppIterate(void *)
+{
+    return SDL_AppResult::SDL_APP_CONTINUE;
+}
 
-        while (SDL_PollEvent(&event))
-        {
-            if (event.type == SDL_EVENT_QUIT)
-            {
-                done = true;
-            }
-        }
-
-        // Do game logic, present a frame, etc.
-    }
-
-    // Close and destroy the window
-    SDL_DestroyWindow(window);
-
-    // Clean up
-    SDL_Quit();
-    return 0;
+void SDL_AppQuit(void *, SDL_AppResult result)
+{
+    std::cout << "Exiting" << std::endl;
 }
