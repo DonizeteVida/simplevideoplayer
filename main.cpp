@@ -8,7 +8,14 @@ static SDL_Window *window;
 
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[])
 {
+    if (!SDL_Init(SDL_INIT_VIDEO))
+    {
+        SDL_LogError(SDL_LogPriority::SDL_LOG_PRIORITY_ERROR, "Failed to init video");
+        return SDL_AppResult::SDL_APP_FAILURE;
+    }
+
     window = SDL_CreateWindow("Simple Video Player", 320, 240, 0);
+
     return SDL_AppResult::SDL_APP_CONTINUE;
 }
 
@@ -29,4 +36,5 @@ SDL_AppResult SDL_AppIterate(void *)
 void SDL_AppQuit(void *, SDL_AppResult result)
 {
     std::cout << "Exiting" << std::endl;
+    SDL_DestroyWindow(window);
 }
