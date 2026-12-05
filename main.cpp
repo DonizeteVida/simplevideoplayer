@@ -6,7 +6,7 @@
 
 static SDL_Window *window;
 
-SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[])
+SDL_AppResult SDL_AppInit(void **, int argc, char *argv[])
 {
     if (!SDL_Init(SDL_INIT_VIDEO))
     {
@@ -30,8 +30,16 @@ SDL_AppResult SDL_AppEvent(void *, SDL_Event *event)
 
 SDL_AppResult SDL_AppIterate(void *)
 {
+    SDL_Rect rect;
+    rect.x = 320 / 4;
+    rect.y = 240 / 4;
+
+    rect.w = 160;
+    rect.h = 120;
+
     SDL_Surface *surface = SDL_GetWindowSurface(window);
-    SDL_FillSurfaceRect(surface, nullptr, SDL_MapSurfaceRGBA(surface, 0xFF, 0x00, 0x00, SDL_ALPHA_OPAQUE / 2));
+    SDL_FillSurfaceRect(surface, nullptr, SDL_MapSurfaceRGB(surface, 0, 0, 0));
+    SDL_FillSurfaceRect(surface, &rect, SDL_MapSurfaceRGBA(surface, 0xFF, 0x00, 0x00, SDL_ALPHA_OPAQUE / 2));
     SDL_UpdateWindowSurface(window);
 
     return SDL_AppResult::SDL_APP_CONTINUE;
