@@ -30,6 +30,10 @@ SDL_AppResult SDL_AppEvent(void *, SDL_Event *event)
 
 SDL_AppResult SDL_AppIterate(void *)
 {
+    SDL_Surface *window_surface = SDL_GetWindowSurface(window);
+    SDL_FillSurfaceRect(window_surface, nullptr, SDL_MapSurfaceRGB(window_surface, 0xFF, 0xFF, 0xFF));
+    SDL_UpdateWindowSurface(window);
+
     return SDL_AppResult::SDL_APP_CONTINUE;
 }
 
