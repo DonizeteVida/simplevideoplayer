@@ -14,7 +14,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[])
         return SDL_AppResult::SDL_APP_FAILURE;
     }
 
-    window = SDL_CreateWindow("Simple Video Player", 320, 240, 0);
+    window = SDL_CreateWindow("Simple Video Player", 320, 240, SDL_WINDOW_TRANSPARENT);
 
     return SDL_AppResult::SDL_APP_CONTINUE;
 }
@@ -30,8 +30,8 @@ SDL_AppResult SDL_AppEvent(void *, SDL_Event *event)
 
 SDL_AppResult SDL_AppIterate(void *)
 {
-    SDL_Surface *window_surface = SDL_GetWindowSurface(window);
-    SDL_FillSurfaceRect(window_surface, nullptr, SDL_MapSurfaceRGB(window_surface, 0xFF, 0xFF, 0xFF));
+    SDL_Surface *surface = SDL_GetWindowSurface(window);
+    SDL_FillSurfaceRect(surface, nullptr, SDL_MapSurfaceRGBA(surface, 0xFF, 0x00, 0x00, SDL_ALPHA_OPAQUE / 2));
     SDL_UpdateWindowSurface(window);
 
     return SDL_AppResult::SDL_APP_CONTINUE;
